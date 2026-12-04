@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-04T13:43:50Z",
+ "updatedAt": "2026-12-04T22:12:37Z",
  "noaa": {
-  "header": "FZHW52 PHFO 040116",
-  "issued": "316 PM HST Thu Dec 3 2026",
-  "issuedISO": "2026-12-03T15:16:00-10:00",
-  "discussion": "A large northwest (320 deg) swell will bring surf heights to advisory level for north and west facing shores tonight. A second northwest swell will maintain advisory level surf into Saturday before fading Sunday. A large to potentially extra-large northwest swell (320 deg) likely arrives Sunday night and could push surf to warning level along north and west facing shores for Monday and Tuesday. Rough and choppy surf near seasonal averages continues along east facing shores through Friday. As the trades strengthen further this weekend, surf could build to advisory thresholds along east facing shores. Surf along south facing shores should see some tradewind swell wrap, especially over the weekend.",
+  "header": "FZHW52 PHFO 041851",
+  "issued": "851 AM HST Fri Dec 4 2026",
+  "issuedISO": "2026-12-04T08:51:00-10:00",
+  "discussion": "A large northwest to north-northwest (320 to 330 deg) swell will continue to bring advisory level surf to north and west facing shores today as it gradually fades. A reinforcing northwest swell filling in later today into tonight will maintain advisory level surf into Saturday before fading on Sunday. Another reinforcing northwest swell arriving late on Saturday will keep surf near, but possibly below advisory levels into Sunday. By Sunday night, a large to potentially extra-large northwest swell (310 to 320 deg) arrives and will push surf to warning levels along north and west facing shores for Monday and Tuesday before fading through the rest of next week. Rough and choppy surf near seasonal averages continues along east facing shores today. As the trades strengthen further this weekend, surf will gradually increase, and it could build to advisory thresholds along east facing shores by early next week. Surf along south facing shores should see some tradewind swell wrap, especially over the weekend and early next week.",
   "zones": [
    {
     "key": "windward",
     "name": "Big Island Windward and Southeast",
     "periods": [
      {
-      "label": "Tonight",
+      "label": "Today",
       "cols": [
-       "PM",
-       "AM"
+       "AM",
+       "PM"
       ]
      },
      {
-      "label": "Friday",
+      "label": "Saturday",
       "cols": [
        "AM",
        "PM"
@@ -29,10 +29,10 @@
      {
       "facing": "North",
       "values": [
-       "7-10",
-       "7-10",
-       "7-10",
-       "6-8"
+       "4-6",
+       "4-6",
+       "4-6",
+       "4-6"
       ]
      },
      {
@@ -40,8 +40,8 @@
       "values": [
        "4-6",
        "4-6",
-       "4-6",
-       "4-6"
+       "5-7",
+       "5-7"
       ]
      },
      {
@@ -56,22 +56,31 @@
     ],
     "days": [
      {
+      "label": "Rest Of Today",
+      "weather": "Partly sunny until 12 PM, then cloudy. Occasional showers.",
+      "tempLabel": "High",
+      "temp": "Around 80.",
+      "winds": "North winds around 10 mph.",
+      "sunrise": "6:40 AM",
+      "sunset": "5:40 PM"
+     },
+     {
       "label": "Tonight",
-      "weather": "Mostly cloudy. Numerous showers.",
+      "weather": "Cloudy. Occasional showers.",
       "tempLabel": "Low",
-      "temp": "In the upper 60s.",
-      "winds": "North winds 5 to 10 mph, becoming northwest after midnight.",
+      "temp": "Around 70.",
+      "winds": "Northeast winds around 10 mph.",
       "sunrise": null,
       "sunset": null
      },
      {
-      "label": "Friday",
-      "weather": "Mostly cloudy. Occasional showers.",
+      "label": "Saturday",
+      "weather": "Partly sunny. Scattered showers.",
       "tempLabel": "High",
       "temp": "Around 80.",
-      "winds": "North winds 5 to 10 mph.",
-      "sunrise": "6:40 AM",
-      "sunset": "5:40 PM"
+      "winds": "Northeast winds around 15 mph.",
+      "sunrise": "6:41 AM",
+      "sunset": "5:41 PM"
      }
     ],
     "tides": [
@@ -79,24 +88,29 @@
       "station": "Hilo Bay",
       "events": [
        {
-        "type": "Low",
-        "ft": 0.1,
-        "t": "2026-12-03T17:34:00-10:00"
-       },
-       {
-        "type": "High",
-        "ft": 2.2,
-        "t": "2026-12-04T00:50:00-10:00"
-       },
-       {
-        "type": "Low",
-        "ft": 1.1,
-        "t": "2026-12-04T06:47:00-10:00"
-       },
-       {
         "type": "High",
         "ft": 1.6,
         "t": "2026-12-04T11:26:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": 0.0,
+        "t": "2026-12-04T18:05:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 2.5,
+        "t": "2026-12-05T01:29:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": 1.0,
+        "t": "2026-12-05T07:46:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 1.5,
+        "t": "2026-12-05T12:06:00-10:00"
        }
       ]
      }
@@ -107,14 +121,14 @@
     "name": "Big Island Leeward",
     "periods": [
      {
-      "label": "Tonight",
+      "label": "Today",
       "cols": [
-       "PM",
-       "AM"
+       "AM",
+       "PM"
       ]
      },
      {
-      "label": "Friday",
+      "label": "Saturday",
       "cols": [
        "AM",
        "PM"
@@ -125,10 +139,10 @@
      {
       "facing": "West",
       "values": [
-       "1-3",
-       "2-4",
-       "2-4",
-       "2-4"
+       "3-5",
+       "3-5",
+       "3-5",
+       "3-5"
       ]
      },
      {
@@ -143,22 +157,31 @@
     ],
     "days": [
      {
-      "label": "Tonight",
-      "weather": "Mostly sunny until 6 PM, then mostly clear.",
-      "tempLabel": "Low",
-      "temp": "In the upper 60s.",
-      "winds": "East winds around 5 mph.",
-      "sunrise": null,
-      "sunset": null
-     },
-     {
-      "label": "Friday",
+      "label": "Rest Of Today",
       "weather": "Sunny. Isolated showers.",
       "tempLabel": "High",
       "temp": "In the mid 80s.",
       "winds": "Northeast winds around 5 mph.",
       "sunrise": "6:44 AM",
       "sunset": "5:44 PM"
+     },
+     {
+      "label": "Tonight",
+      "weather": "Mostly clear.",
+      "tempLabel": "Low",
+      "temp": "In the upper 60s.",
+      "winds": "Light and variable winds.",
+      "sunrise": null,
+      "sunset": null
+     },
+     {
+      "label": "Saturday",
+      "weather": "Sunny. Isolated showers.",
+      "tempLabel": "High",
+      "temp": "In the mid 80s.",
+      "winds": "Northwest winds around 5 mph.",
+      "sunrise": "6:45 AM",
+      "sunset": "5:45 PM"
      }
     ],
     "tides": [
@@ -166,40 +189,35 @@
       "station": "Kona",
       "events": [
        {
+        "type": "High",
+        "ft": 1.3,
+        "t": "2026-12-04T12:04:00-10:00"
+       },
+       {
         "type": "Low",
-        "ft": 0.1,
-        "t": "2026-12-03T18:11:00-10:00"
+        "ft": 0.0,
+        "t": "2026-12-04T18:42:00-10:00"
        },
        {
         "type": "High",
-        "ft": 1.8,
-        "t": "2026-12-04T01:28:00-10:00"
+        "ft": 2.0,
+        "t": "2026-12-05T02:07:00-10:00"
        },
        {
         "type": "Low",
         "ft": 0.7,
-        "t": "2026-12-04T07:24:00-10:00"
+        "t": "2026-12-05T08:23:00-10:00"
        },
        {
         "type": "High",
-        "ft": 1.3,
-        "t": "2026-12-04T12:04:00-10:00"
+        "ft": 1.2,
+        "t": "2026-12-05T12:44:00-10:00"
        }
       ]
      },
      {
       "station": "Kawaihae",
       "events": [
-       {
-        "type": "Low",
-        "ft": 0.0,
-        "t": "2026-12-03T18:15:00-10:00"
-       },
-       {
-        "type": "High",
-        "ft": 2.0,
-        "t": "2026-12-04T01:31:00-10:00"
-       },
        {
         "type": "Low",
         "ft": 0.7,
@@ -209,6 +227,26 @@
         "type": "High",
         "ft": 1.1,
         "t": "2026-12-04T12:36:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": 0.0,
+        "t": "2026-12-04T18:44:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 2.2,
+        "t": "2026-12-05T02:09:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": 0.5,
+        "t": "2026-12-05T09:07:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 0.9,
+        "t": "2026-12-05T13:27:00-10:00"
        }
       ]
      }
@@ -218,7 +256,7 @@
  },
  "outlook": {
   "source": "Open-Meteo marine model, swell wave height",
-  "generated": "2026-12-04T13:43:48Z",
+  "generated": "2026-12-04T22:12:36Z",
   "shores": [
    {
     "key": "west",
@@ -444,7 +482,7 @@
  },
  "tides": {
   "source": "NOAA CO-OPS tide predictions, feet above MLLW",
-  "generated": "2026-12-04T13:43:48Z",
+  "generated": "2026-12-04T22:12:36Z",
   "stations": {
    "Kona": {
     "id": "1617846",
