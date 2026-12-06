@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-06T10:56:25Z",
+ "updatedAt": "2026-12-06T22:05:29Z",
  "noaa": {
-  "header": "FZHW52 PHFO 060139",
-  "issued": "339 PM HST Sat Dec 5 2026",
-  "issuedISO": "2026-12-05T15:39:00-10:00",
-  "discussion": "A reinforcing north-northwest swell will arrive tonight keeping High Surf Advisory conditions across north and west facing shores. The advisory has been extended through the day Sunday, and surf is expected to wane Sunday night. An extra-large northwest swell will arrive early Monday morning and be within all state waters by Monday evening. This swell's origin is from a deep low passing across the western Aleutian Islands directing hurricane force winds toward Hawaii. Recent ASCAT data has confirmed this large fetch of hurricane force winds pointed down the northwest great circle route. This swell will significantly lift surf to High Surf Warning levels along all north and many west-facing shores from Sunday night through Tuesday. Very rough and choppy surf will impact east-facing shores. A High Surf Advisory is also in effect all east-facing shores due to the strong trades just east and upstream of Hawaii. Northeastern exposures can also expect to experience wrap from the XL northwest swell arriving early next week. Surf along south-facing shores will also see some trade wind swell wrap, especially the next few days.",
+  "header": "FZHW52 PHFO 061949",
+  "issued": "949 AM HST Sun Dec 6 2026",
+  "issuedISO": "2026-12-06T09:49:00-10:00",
+  "discussion": "The current northwest swell will slightly ease throughout the day today, but will generally hold just below advisory levels. An XL northwest (310 to 320 deg) swell will begin to fill in tonight and will build throughout the day Monday. High Surf Warnings are expected along many north and west-facing shores tomorrow and Tuesday. The swell should have enough of a westerly component to generate advisory level surf along west facing shores of the Big Island Monday night into Tuesday. Very rough and choppy surf will continue to impact east-facing shores. A High Surf Advisory remains in effect for all east- facing shores due to a large fetch of strong trades just east and upstream of Hawaii. Surf along east facing shores should increase further during the next 24 hours then hold into Tuesday.",
   "zones": [
    {
     "key": "windward",
     "name": "Big Island Windward and Southeast",
     "periods": [
      {
-      "label": "Tonight",
+      "label": "Today",
       "cols": [
-       "PM",
-       "AM"
+       "AM",
+       "PM"
       ]
      },
      {
-      "label": "Sunday",
+      "label": "Monday",
       "cols": [
        "AM",
        "PM"
@@ -30,15 +30,15 @@
       "facing": "North",
       "values": [
        "5-7",
-       "5-7",
-       "5-7",
-       "4-6"
+       "4-6",
+       "4-6",
+       "3-5"
       ]
      },
      {
       "facing": "East",
       "values": [
-       "8-12",
+       "7-10",
        "8-12",
        "8-12",
        "8-12"
@@ -47,30 +47,39 @@
      {
       "facing": "South",
       "values": [
-       "0-2",
-       "0-2",
-       "0-2",
-       "0-2"
+       "2-4",
+       "3-5",
+       "3-5",
+       "3-5"
       ]
      }
     ],
     "days": [
      {
+      "label": "Rest Of Today",
+      "weather": "Cloudy. Occasional showers.",
+      "tempLabel": "High",
+      "temp": "In the upper 70s.",
+      "winds": "East winds around 10 mph.",
+      "sunrise": "6:41 AM",
+      "sunset": "5:41 PM"
+     },
+     {
       "label": "Tonight",
-      "weather": "Mostly cloudy. Occasional showers.",
+      "weather": "Mostly cloudy. Numerous showers.",
       "tempLabel": "Low",
       "temp": "In the upper 60s.",
-      "winds": "Northeast winds around 15 mph, diminishing to 5 to 10 mph.",
+      "winds": "Northeast winds 10 to 15 mph.",
       "sunrise": null,
       "sunset": null
      },
      {
-      "label": "Sunday",
-      "weather": "Cloudy. Occasional showers.",
+      "label": "Monday",
+      "weather": "Partly sunny. Numerous showers.",
       "tempLabel": "High",
       "temp": "In the upper 70s.",
-      "winds": "East winds 5 to 10 mph.",
-      "sunrise": "6:41 AM",
+      "winds": "East winds around 10 mph.",
+      "sunrise": "6:42 AM",
       "sunset": "5:41 PM"
      }
     ],
@@ -80,28 +89,28 @@
       "events": [
        {
         "type": "High",
-        "ft": 1.5,
-        "t": "2026-12-05T12:06:00-10:00"
-       },
-       {
-        "type": "Low",
-        "ft": -0.1,
-        "t": "2026-12-05T18:35:00-10:00"
-       },
-       {
-        "type": "High",
-        "ft": 2.7,
-        "t": "2026-12-06T02:03:00-10:00"
-       },
-       {
-        "type": "Low",
-        "ft": 0.9,
-        "t": "2026-12-06T08:31:00-10:00"
-       },
-       {
-        "type": "High",
         "ft": 1.4,
         "t": "2026-12-06T12:47:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": -0.2,
+        "t": "2026-12-06T19:06:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 2.8,
+        "t": "2026-12-07T02:34:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": 0.8,
+        "t": "2026-12-07T09:10:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 1.3,
+        "t": "2026-12-07T13:26:00-10:00"
        }
       ]
      }
@@ -112,14 +121,14 @@
     "name": "Big Island Leeward",
     "periods": [
      {
-      "label": "Tonight",
+      "label": "Today",
       "cols": [
-       "PM",
-       "AM"
+       "AM",
+       "PM"
       ]
      },
      {
-      "label": "Sunday",
+      "label": "Monday",
       "cols": [
        "AM",
        "PM"
@@ -131,38 +140,47 @@
       "facing": "West",
       "values": [
        "3-5",
+       "2-4",
        "3-5",
-       "3-5",
-       "2-4"
+       "5-7"
       ]
      },
      {
       "facing": "South",
       "values": [
-       "0-2",
-       "0-2",
-       "0-2",
-       "0-2"
+       "1-3",
+       "1-3",
+       "2-4",
+       "2-4"
       ]
      }
     ],
     "days": [
      {
+      "label": "Rest Of Today",
+      "weather": "Mostly sunny.",
+      "tempLabel": "High",
+      "temp": "In the mid 80s.",
+      "winds": "Northwest winds around 5 mph.",
+      "sunrise": "6:45 AM",
+      "sunset": "5:45 PM"
+     },
+     {
       "label": "Tonight",
-      "weather": "Partly cloudy. Scattered showers.",
+      "weather": "Partly cloudy.",
       "tempLabel": "Low",
       "temp": "In the mid 60s.",
-      "winds": "Northwest winds around 10 mph, becoming northeast.",
+      "winds": "East winds around 5 mph.",
       "sunrise": null,
       "sunset": null
      },
      {
-      "label": "Sunday",
+      "label": "Monday",
       "weather": "Sunny.",
       "tempLabel": "High",
       "temp": "In the mid 80s.",
-      "winds": "East winds around 5 mph, becoming northwest in the afternoon.",
-      "sunrise": "6:45 AM",
+      "winds": "Light and variable winds.",
+      "sunrise": "6:46 AM",
       "sunset": "5:45 PM"
      }
     ],
@@ -170,21 +188,6 @@
      {
       "station": "Kona",
       "events": [
-       {
-        "type": "High",
-        "ft": 1.2,
-        "t": "2026-12-05T12:44:00-10:00"
-       },
-       {
-        "type": "Low",
-        "ft": -0.1,
-        "t": "2026-12-05T19:12:00-10:00"
-       },
-       {
-        "type": "High",
-        "ft": 2.1,
-        "t": "2026-12-06T02:41:00-10:00"
-       },
        {
         "type": "Low",
         "ft": 0.6,
@@ -194,27 +197,32 @@
         "type": "High",
         "ft": 1.1,
         "t": "2026-12-06T13:25:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": -0.1,
+        "t": "2026-12-06T19:43:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 2.2,
+        "t": "2026-12-07T03:12:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": 0.6,
+        "t": "2026-12-07T09:47:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 1.0,
+        "t": "2026-12-07T14:04:00-10:00"
        }
       ]
      },
      {
       "station": "Kawaihae",
       "events": [
-       {
-        "type": "High",
-        "ft": 0.9,
-        "t": "2026-12-05T13:27:00-10:00"
-       },
-       {
-        "type": "Low",
-        "ft": -0.1,
-        "t": "2026-12-05T19:13:00-10:00"
-       },
-       {
-        "type": "High",
-        "ft": 2.4,
-        "t": "2026-12-06T02:44:00-10:00"
-       },
        {
         "type": "Low",
         "ft": 0.4,
@@ -224,6 +232,26 @@
         "type": "High",
         "ft": 0.8,
         "t": "2026-12-06T14:13:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": -0.1,
+        "t": "2026-12-06T19:43:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 2.5,
+        "t": "2026-12-07T03:18:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": 0.3,
+        "t": "2026-12-07T10:35:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 0.8,
+        "t": "2026-12-07T14:56:00-10:00"
        }
       ]
      }
@@ -233,7 +261,7 @@
  },
  "outlook": {
   "source": "Open-Meteo marine model, swell wave height",
-  "generated": "2026-12-06T10:56:22Z",
+  "generated": "2026-12-06T22:05:27Z",
   "shores": [
    {
     "key": "west",
@@ -249,13 +277,13 @@
      },
      {
       "date": "2026-12-07",
-      "lo": 1.9,
-      "hi": 3.9
+      "lo": 2.0,
+      "hi": 4.1
      },
      {
       "date": "2026-12-08",
-      "lo": 4.3,
-      "hi": 4.5
+      "lo": 4.4,
+      "hi": 4.6
      },
      {
       "date": "2026-12-09",
@@ -264,18 +292,18 @@
      },
      {
       "date": "2026-12-10",
-      "lo": 2.3,
-      "hi": 2.8
+      "lo": 2.8,
+      "hi": 3.5
      },
      {
       "date": "2026-12-11",
-      "lo": 1.1,
-      "hi": 1.8
+      "lo": 1.7,
+      "hi": 2.0
      },
      {
       "date": "2026-12-12",
       "lo": 0.7,
-      "hi": 0.8
+      "hi": 1.4
      }
     ]
    },
@@ -288,38 +316,38 @@
     "days": [
      {
       "date": "2026-12-06",
-      "lo": 5.7,
-      "hi": 7.4
+      "lo": 6.0,
+      "hi": 7.5
      },
      {
       "date": "2026-12-07",
       "lo": 4.8,
-      "hi": 6.7
+      "hi": 7.5
      },
      {
       "date": "2026-12-08",
-      "lo": 8.3,
-      "hi": 8.6
+      "lo": 8.1,
+      "hi": 8.9
      },
      {
       "date": "2026-12-09",
-      "lo": 5.1,
-      "hi": 7.3
+      "lo": 5.2,
+      "hi": 7.0
      },
      {
       "date": "2026-12-10",
-      "lo": 5.7,
-      "hi": 6.2
+      "lo": 4.6,
+      "hi": 6.8
      },
      {
       "date": "2026-12-11",
-      "lo": 5.2,
-      "hi": 5.4
+      "lo": 5.3,
+      "hi": 5.8
      },
      {
       "date": "2026-12-12",
-      "lo": 3.5,
-      "hi": 4.7
+      "lo": 5.1,
+      "hi": 5.4
      }
     ]
    },
@@ -333,37 +361,37 @@
      {
       "date": "2026-12-06",
       "lo": 2.4,
-      "hi": 5.5
+      "hi": 4.9
      },
      {
       "date": "2026-12-07",
       "lo": 2.4,
-      "hi": 8.1
+      "hi": 8.5
      },
      {
       "date": "2026-12-08",
-      "lo": 3.2,
-      "hi": 5.0
+      "lo": 3.5,
+      "hi": 7.2
      },
      {
       "date": "2026-12-09",
-      "lo": 3.3,
-      "hi": 6.1
+      "lo": 3.7,
+      "hi": 5.4
      },
      {
       "date": "2026-12-10",
-      "lo": 4.8,
-      "hi": 6.4
+      "lo": 2.9,
+      "hi": 5.6
      },
      {
       "date": "2026-12-11",
-      "lo": 5.3,
-      "hi": 6.6
+      "lo": 5.1,
+      "hi": 6.8
      },
      {
       "date": "2026-12-12",
-      "lo": 6.0,
-      "hi": 6.6
+      "lo": 6.5,
+      "hi": 7.9
      }
     ]
    },
@@ -376,38 +404,38 @@
     "days": [
      {
       "date": "2026-12-06",
-      "lo": 4.9,
-      "hi": 6.6
+      "lo": 4.3,
+      "hi": 7.0
      },
      {
       "date": "2026-12-07",
-      "lo": 5.4,
-      "hi": 9.4
+      "lo": 4.4,
+      "hi": 9.3
      },
      {
       "date": "2026-12-08",
-      "lo": 7.0,
-      "hi": 7.5
+      "lo": 7.1,
+      "hi": 7.8
      },
      {
       "date": "2026-12-09",
-      "lo": 7.9,
-      "hi": 8.7
+      "lo": 6.6,
+      "hi": 7.5
      },
      {
       "date": "2026-12-10",
-      "lo": 8.0,
-      "hi": 8.4
+      "lo": 6.3,
+      "hi": 8.1
      },
      {
       "date": "2026-12-11",
-      "lo": 7.3,
+      "lo": 7.7,
       "hi": 8.1
      },
      {
       "date": "2026-12-12",
-      "lo": 7.2,
-      "hi": 7.3
+      "lo": 7.9,
+      "hi": 8.4
      }
     ]
    },
@@ -420,38 +448,38 @@
     "days": [
      {
       "date": "2026-12-06",
-      "lo": 7.0,
+      "lo": 8.9,
       "hi": 11.2
      },
      {
       "date": "2026-12-07",
-      "lo": 11.2,
-      "hi": 11.5
+      "lo": 10.8,
+      "hi": 11.7
      },
      {
       "date": "2026-12-08",
-      "lo": 10.8,
+      "lo": 11.0,
       "hi": 12.2
      },
      {
       "date": "2026-12-09",
-      "lo": 8.5,
-      "hi": 10.0
+      "lo": 9.9,
+      "hi": 10.6
      },
      {
       "date": "2026-12-10",
-      "lo": 9.6,
-      "hi": 10.0
+      "lo": 9.7,
+      "hi": 9.9
      },
      {
       "date": "2026-12-11",
-      "lo": 8.4,
-      "hi": 9.2
+      "lo": 9.1,
+      "hi": 9.3
      },
      {
       "date": "2026-12-12",
-      "lo": 8.3,
-      "hi": 8.4
+      "lo": 9.1,
+      "hi": 9.5
      }
     ]
    }
@@ -459,7 +487,7 @@
  },
  "tides": {
   "source": "NOAA CO-OPS tide predictions, feet above MLLW",
-  "generated": "2026-12-06T10:56:22Z",
+  "generated": "2026-12-06T22:05:27Z",
   "stations": {
    "Kona": {
     "id": "1617846",
