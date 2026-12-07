@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-07T12:11:23Z",
+ "updatedAt": "2026-12-07T20:13:06Z",
  "noaa": {
-  "header": "FZHW52 PHFO 070153",
-  "issued": "353 PM HST Sun Dec 6 2026",
-  "issuedISO": "2026-12-06T15:53:00-10:00",
-  "discussion": "An extra-large northwest (310 to 320 deg) swell will begin to fill in tonight and will rapidly build throughout the day Monday. Surf will likely peak late Monday into Monday night then gradually decline on Tuesday. Surf should drop to advisory levels on Wednesday and steadily decline through the rest of the week. Also, this swell should have enough of a westerly component to generate advisory level surf along west facing shores of the Big Island Monday night into Tuesday. Very rough and choppy surf will continue to impact east-facing shores with an increase expected tonight into Monday. Advisory level surf will likely hold through at least the first half of the week. Northeastern exposures can also expect to experience wrap from the extra-large northwest swell arriving tomorrow. Surf along south- facing shores will also see some trade wind swell wrap the next few days.",
+  "header": "FZHW52 PHFO 071738 AAA",
+  "issued": "738 AM HST Mon Dec 7 2026",
+  "issuedISO": "2026-12-07T07:38:00-10:00",
+  "discussion": "A High Surf Warning is in effect for exposed north and west facing shores through Tuesday as an extra-large northwest (320 deg) swell rapidly builds throughout the day today. Surf will likely peak this evening and overnight well above warning levels, then gradually decline on Tuesday and Wednesday. Adjusted north and west shore surf heights slightly higher for this afternoon based off buoy 51001 showing 19 foot swell and 19 second period this morning. Surf should drop to advisory levels on Wednesday and steadily decline through the rest of the week. A High Surf Advisory has been issued for west-facing shores of the Big Island as this swell will likely also have enough of a westerly component to generate advisory level surf this afternoon into Tuesday. A High Surf Advisory remains in effect for very rough and choppy surf along east-facing shores of all islands, with a further slight increase forecast tonight into Tuesday. Advisory level surf will likely hold through at least the first half of the week. Northeastern exposures can also expect to experience wrap from the extra-large northwest swell building today. Surf along south- facing shores will also see some trade wind swell wrap the next few days.",
   "zones": [
    {
     "key": "windward",
     "name": "Big Island Windward and Southeast",
     "periods": [
      {
-      "label": "Tonight",
+      "label": "Today",
       "cols": [
-       "PM",
-       "AM"
+       "AM",
+       "PM"
       ]
      },
      {
-      "label": "Monday",
+      "label": "Tuesday",
       "cols": [
        "AM",
        "PM"
@@ -29,9 +29,9 @@
      {
       "facing": "North",
       "values": [
-       "3-5",
-       "3-5",
        "4-6",
+       "6-8",
+       "5-7",
        "4-6"
       ]
      },
@@ -40,8 +40,8 @@
       "values": [
        "8-12",
        "8-12",
-       "8-12",
-       "8-12"
+       "10-14",
+       "10-14"
       ]
      },
      {
@@ -56,8 +56,17 @@
     ],
     "days": [
      {
+      "label": "Rest Of Today",
+      "weather": "Mostly cloudy. Numerous showers.",
+      "tempLabel": "High",
+      "temp": "In the upper 70s.",
+      "winds": "East winds 10 to 15 mph.",
+      "sunrise": "6:42 AM",
+      "sunset": "5:41 PM"
+     },
+     {
       "label": "Tonight",
-      "weather": "Mostly cloudy. Occasional showers.",
+      "weather": "Mostly cloudy. Numerous showers.",
       "tempLabel": "Low",
       "temp": "In the upper 60s.",
       "winds": "East winds around 10 mph.",
@@ -65,11 +74,11 @@
       "sunset": null
      },
      {
-      "label": "Monday",
+      "label": "Tuesday",
       "weather": "Partly sunny. Numerous showers.",
       "tempLabel": "High",
-      "temp": "In the upper 70s.",
-      "winds": "East winds 10 to 15 mph.",
+      "temp": "Around 80.",
+      "winds": "Northeast winds 10 to 15 mph.",
       "sunrise": "6:42 AM",
       "sunset": "5:41 PM"
      }
@@ -80,16 +89,6 @@
       "events": [
        {
         "type": "Low",
-        "ft": -0.2,
-        "t": "2026-12-06T19:06:00-10:00"
-       },
-       {
-        "type": "High",
-        "ft": 2.8,
-        "t": "2026-12-07T02:34:00-10:00"
-       },
-       {
-        "type": "Low",
         "ft": 0.8,
         "t": "2026-12-07T09:10:00-10:00"
        },
@@ -97,6 +96,26 @@
         "type": "High",
         "ft": 1.3,
         "t": "2026-12-07T13:26:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": -0.3,
+        "t": "2026-12-07T19:38:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 2.8,
+        "t": "2026-12-08T03:06:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": 0.8,
+        "t": "2026-12-08T09:47:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 1.3,
+        "t": "2026-12-08T14:03:00-10:00"
        }
       ]
      }
@@ -107,14 +126,14 @@
     "name": "Big Island Leeward",
     "periods": [
      {
-      "label": "Tonight",
+      "label": "Today",
       "cols": [
-       "PM",
-       "AM"
+       "AM",
+       "PM"
       ]
      },
      {
-      "label": "Monday",
+      "label": "Tuesday",
       "cols": [
        "AM",
        "PM"
@@ -125,17 +144,17 @@
      {
       "facing": "West",
       "values": [
-       "2-4",
-       "2-4",
        "3-5",
-       "5-7"
+       "6-8",
+       "7-10",
+       "6-8"
       ]
      },
      {
       "facing": "South",
       "values": [
-       "1-3",
-       "1-3",
+       "2-4",
+       "2-4",
        "2-4",
        "2-4"
       ]
@@ -143,20 +162,29 @@
     ],
     "days": [
      {
+      "label": "Rest Of Today",
+      "weather": "Mostly sunny. Isolated showers.",
+      "tempLabel": "High",
+      "temp": "In the mid 80s.",
+      "winds": "Northwest winds around 5 mph, becoming southeast in the afternoon.",
+      "sunrise": "6:46 AM",
+      "sunset": "5:45 PM"
+     },
+     {
       "label": "Tonight",
-      "weather": "Mostly sunny until 6 PM, then partly cloudy. Scattered showers.",
+      "weather": "Partly cloudy. Isolated showers.",
       "tempLabel": "Low",
       "temp": "In the mid 60s.",
-      "winds": "North winds around 5 mph, becoming southeast.",
+      "winds": "East winds around 5 mph.",
       "sunrise": null,
       "sunset": null
      },
      {
-      "label": "Monday",
+      "label": "Tuesday",
       "weather": "Sunny. Isolated showers.",
       "tempLabel": "High",
       "temp": "In the mid 80s.",
-      "winds": "Northwest winds around 5 mph, becoming southeast in the afternoon.",
+      "winds": "Southeast winds around 5 mph, becoming west in the afternoon.",
       "sunrise": "6:46 AM",
       "sunset": "5:45 PM"
      }
@@ -167,16 +195,6 @@
       "events": [
        {
         "type": "Low",
-        "ft": -0.1,
-        "t": "2026-12-06T19:43:00-10:00"
-       },
-       {
-        "type": "High",
-        "ft": 2.2,
-        "t": "2026-12-07T03:12:00-10:00"
-       },
-       {
-        "type": "Low",
         "ft": 0.6,
         "t": "2026-12-07T09:47:00-10:00"
        },
@@ -184,22 +202,32 @@
         "type": "High",
         "ft": 1.0,
         "t": "2026-12-07T14:04:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": -0.2,
+        "t": "2026-12-07T20:15:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 2.2,
+        "t": "2026-12-08T03:44:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": 0.5,
+        "t": "2026-12-08T10:24:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 1.0,
+        "t": "2026-12-08T14:41:00-10:00"
        }
       ]
      },
      {
       "station": "Kawaihae",
       "events": [
-       {
-        "type": "Low",
-        "ft": -0.1,
-        "t": "2026-12-06T19:43:00-10:00"
-       },
-       {
-        "type": "High",
-        "ft": 2.5,
-        "t": "2026-12-07T03:18:00-10:00"
-       },
        {
         "type": "Low",
         "ft": 0.3,
@@ -209,6 +237,26 @@
         "type": "High",
         "ft": 0.8,
         "t": "2026-12-07T14:56:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": -0.1,
+        "t": "2026-12-07T20:14:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 2.5,
+        "t": "2026-12-08T03:51:00-10:00"
+       },
+       {
+        "type": "Low",
+        "ft": 0.3,
+        "t": "2026-12-08T11:12:00-10:00"
+       },
+       {
+        "type": "High",
+        "ft": 0.7,
+        "t": "2026-12-08T15:35:00-10:00"
        }
       ]
      }
@@ -218,7 +266,7 @@
  },
  "outlook": {
   "source": "Open-Meteo marine model, swell wave height",
-  "generated": "2026-12-07T12:11:20Z",
+  "generated": "2026-12-07T20:13:03Z",
   "shores": [
    {
     "key": "west",
@@ -444,7 +492,7 @@
  },
  "tides": {
   "source": "NOAA CO-OPS tide predictions, feet above MLLW",
-  "generated": "2026-12-07T12:11:20Z",
+  "generated": "2026-12-07T20:13:03Z",
   "stations": {
    "Kona": {
     "id": "1617846",
