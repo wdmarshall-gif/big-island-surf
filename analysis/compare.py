@@ -41,11 +41,18 @@ COMPONENTS = ("swell_wave", "secondary_swell_wave", "tertiary_swell_wave", "wind
 
 
 def rows(kind):
+    seen = set()
     for path in sorted(glob.glob(os.path.join(ROOT, "log", "*", kind + ".jsonl"))):
         with open(path, encoding="utf-8") as f:
             for line in f:
-                if line.strip():
-                    yield json.loads(line)
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                k = r.get("key") or r.get("fetched") or r.get("updatedAt")
+                if k in seen:        # two racing updates can both log the same item
+                    continue
+                seen.add(k)
+                yield r
 
 
 def rng(v):

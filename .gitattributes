@@ -1,0 +1,2 @@
+# Forecast log files are append-only: if two updates race, keep both sides' lines.
+log/**/*.jsonl merge=union

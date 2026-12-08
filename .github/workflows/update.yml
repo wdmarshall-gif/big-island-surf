@@ -31,6 +31,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: gh-pages   # the branch as it is now, not as it was when this run was queued
 
       - name: Fetch the NWS surf forecast and 7-day swell
         env:
