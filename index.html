@@ -227,7 +227,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:6px 16px; font-family:var(--f-mo
       <svg id="map" viewBox="-24 -14 468 498" role="img" aria-label="Map of Hawaiʻi Island with coastlines colored by forecast surf height and arrows for incoming swells"></svg>
       <figcaption class="map-key">
         <div class="legend" id="legend"></div>
-        <div class="hz-key" id="hz-key" hidden><span><i></i>Surf advisory</span><span><i class="w"></i>Surf warning</span><span><i class="x"></i>Marine alert</span></div>
+        <div class="hz-key" id="hz-key" hidden><span id="hzk-a"><i></i>Surf advisory</span><span id="hzk-w"><i class="w"></i>Surf warning</span><span id="hzk-x"><i class="x"></i>Marine alert</span></div>
         <div class="arrow-key" id="arrow-key">Arrows point the way each swell travels</div>
         <div class="swells" id="swells" aria-label="Swells shown by the map arrows"></div>
       </figcaption>
@@ -510,7 +510,11 @@ function renderAlerts(a){
   const items = activeAlerts(a);
   buildHazards(items);
   $('alerts').hidden = !items.length;
-  $('hz-key').hidden = !items.length;
+  const lv = Object.values(HZ.segs);
+  $('hzk-a').hidden = !lv.includes('advisory');
+  $('hzk-w').hidden = !lv.includes('warning');
+  $('hzk-x').hidden = !Object.keys(HZ.waters).length;
+  $('hz-key').hidden = !lv.length && !Object.keys(HZ.waters).length;
   const tri = '<svg class="tri" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 18.8 17.4H1.2z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 7.6v4.6" stroke="var(--hz-soft)" stroke-width="1.9" stroke-linecap="round"/><circle cx="10" cy="14.7" r="1.1" fill="var(--hz-soft)"/></svg>';
   const chev = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $('alerts').innerHTML = items.map(it => {
