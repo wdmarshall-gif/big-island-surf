@@ -1,0 +1,17 @@
+name: Backtest data (one-time)
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Collect archived forecasts
+        run: python3 backtest/collect.py
