@@ -12,11 +12,16 @@ To refresh right away: **Actions → Update surf data → Run workflow**.
 
 GitHub pauses scheduled workflows in public repos after 60 days without activity. If that happens, open the Actions tab and re-enable the workflow.
 
+## Forecast log
+
+Each update also records its forecasts in `log/YYYY-MM/` (`scripts/archive.py`), in the same commit, so the extended table can be checked against what NWS later forecast: what the page showed, the full 8-day Open-Meteo forecast (every swell with its period and direction), and the full text of every NWS surf forecast, forecast discussion and Big Island coastal waters forecast. See `log/README.md`. `python3 analysis/compare.py` scores the extended table, and a period- and direction-aware alternative, against the NWS "Today" forecast.
+
 ## Sources
 
 - [NWS Honolulu surf forecast](https://www.weather.gov/hfo/SRF)
 - [Open-Meteo](https://open-meteo.com/) marine API (free for non-commercial use)
 - [NOAA Tides & Currents](https://tidesandcurrents.noaa.gov/) tide predictions
 - [NWS alerts](https://www.weather.gov/alerts) (api.weather.gov), with the surf forecast's own headlines as a fallback
+- Forecast log only: NWS text products from api.weather.gov, or the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) archive as a fallback
 
 Surf heights are wave faces, trough to crest, in feet. Conditions vary beach to beach; check [hawaiibeachsafety.com](https://hawaiibeachsafety.com) before going in.

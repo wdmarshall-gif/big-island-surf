@@ -9,6 +9,11 @@ on:
     # it stops in seconds without committing. Keep SCHEDULED_UTC in scripts/update.py in sync.
     - cron: "47 6,10,18,22 * * *"
   workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Also load NWS text products issued since this date (YYYY-MM-DD) into the forecast log"
+        required: false
+        default: ""
   push:
     branches: [gh-pages]
     paths-ignore: ["data.json"]
@@ -23,7 +28,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
 
@@ -37,7 +42,9 @@ jobs:
             python3 scripts/update.py
           fi
 
-      - name: Publish data.json (GitHub Pages redeploys on push)
+      - name: Publish data.json and the forecast log (GitHub Pages redeploys on push)
+        env:
+          BACKFILL: ${{ github.event.inputs.backfill }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -45,6 +52,11 @@ jobs:
           if git diff --cached --quiet; then
             echo "No change"
           else
+            # Record this update's forecasts in log/ (same commit, so no extra commits or site builds).
+            # A problem here never holds back the page update.
+            python3 scripts/archive.py ${BACKFILL:+--backfill "$BACKFILL"} \
+              || echo "::warning::Forecast log step had a problem; the page update still goes out"
+            git add log
             git commit -q -m "Update surf data"
             # GitHub occasionally rejects a push with a temporary server error.
             # Try up to 3 times, waiting 20s then 60s, rebasing in case the branch moved.
