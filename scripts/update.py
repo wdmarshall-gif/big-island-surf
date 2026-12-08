@@ -5,6 +5,8 @@ Sources:
   - NWS Honolulu Surf Zone Forecast (SRFHFO): discussion + the two Big Island zones only
   - Open-Meteo marine model: 7-day offshore swell height off each shore
   - NOAA CO-OPS tide predictions: high and low tides for Kona, Kawaihae and Hilo
+  - NWS alerts: high surf (and other coastal) alerts for Big Island shores, marine alerts for Big Island
+    waters; falls back to the surf forecast's own headlines if the alerts feed is down
 
 A source that fails keeps its previous block in data.json, so the page never goes blank.
 Standard library only.
@@ -14,6 +16,7 @@ Usage:
   python3 scripts/update.py --srf-file FILE     # parse a saved SRF product instead of fetching it
   python3 scripts/update.py --no-outlook         # skip the 7-day swell fetch
   python3 scripts/update.py --no-tides           # skip the NOAA tide fetch
+  python3 scripts/update.py --no-alerts          # skip the NWS alerts fetch
   python3 scripts/update.py --if-missed          # retry check-in: update only if the last scheduled update never landed
 """
 import datetime as dt
@@ -119,10 +122,14 @@ def parse_zone(name, lines, issued):
         "shores": [],
         "days": [],
         "tides": [],
+        "headlines": [],
     }
 
     # Surf table: between the first two underscore rules, then the "X Facing" rows.
     rules = [i for i, l in enumerate(lines) if re.match(r"^_{20,}\s*$", l.strip())]
+    # Hazard headlines such as "...HIGH SURF ADVISORY FOR EAST FACING SHORES..." sit above the table.
+    pre = squash(" ".join(lines[:rules[0]] if rules else lines[:12]))
+    zone["headlines"] = [squash(h) for h in re.findall(r"\.\.\.\s*([A-Z][A-Z0-9 ,/'&-]*?)\s*\.\.\.", pre)]
     body_start = 0
     if len(rules) >= 2:
         head = [l for l in lines[rules[0] + 1:rules[1]] if l.strip()]
@@ -340,6 +347,133 @@ def fetch_tides():
     }
 
 
+# ---------------------------------------------------------------- NWS alerts
+
+ALERTS_API = "https://api.weather.gov/alerts/active?area=HI"
+# Big Island public zones, by the side of the island the surf forecast puts them on.
+BI_LEEWARD = {"HIZ023", "HIZ026", "HIZ051"}
+BI_WINDWARD = {"HIZ024", "HIZ025", "HIZ052", "HIZ053", "HIZ054"}
+# Big Island marine zones, matched by name in the alert's area list.
+BI_WATERS = [("alenuihaha", "channel", "ʻAlenuihāhā Channel"),
+             ("big island windward", "windward", "windward waters"),
+             ("big island leeward", "leeward", "leeward waters"),
+             ("big island southeast", "southeast", "southeast waters")]
+SHORE_EVENT = re.compile(r"surf|tsunami|coastal|rip current", re.I)
+FACINGS = ["north", "east", "south", "west"]
+
+
+def shore_segments(text, sides):
+    """Which coastline stretches (the page map's segments) an alert covers, from its wording and zones."""
+    t = text.lower()
+    facings = set()
+    for m in re.finditer(r"((?:(?:north|east|south|west)-?\s*(?:,|and|/|&)?\s*)+)[- ]?facing", t):
+        facings |= set(re.findall(r"north|east|south|west", m.group(1)))
+    if not facings:                       # no direction named: the whole coast of the zones it covers
+        facings = {"west", "south"} if sides == {"leeward"} else {"north", "east", "south"} if sides == {"windward"} else set(FACINGS)
+    segs = set()
+    for f in facings:
+        if f == "south":
+            if "leeward" in sides or not sides:
+                segs.add("southLee")
+            if "windward" in sides or not sides:
+                segs.add("southSE")
+        else:
+            segs.add(f)                      # north and east are windward-only, west is leeward-only
+    return sorted(segs), [f for f in FACINGS if f in facings]
+
+
+def facing_label(facings):
+    if len(facings) == 4:
+        return "All shores"
+    names = [f.capitalize() if i == 0 else f for i, f in enumerate(facings)]
+    joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    return joined + "-facing shores"
+
+
+def waters_label(keys):
+    names = [label for _, k, label in BI_WATERS if k in keys]
+    return names[0][0].upper() + names[0][1:] if len(names) == 1 else (", ".join(names[:-1]) + " and " + names[-1])
+
+
+def alert_detail(desc):
+    """WHAT and IMPACTS from an NWS alert description, or its first sentences."""
+    parts = []
+    for key in ("WHAT", "IMPACTS"):
+        m = re.search(r"\*\s*" + key + r"\.\.\.(.*?)(?=\n\s*\*|\Z)", desc or "", re.S)
+        if m:
+            parts.append(squash(m.group(1)))
+    return " ".join(parts) or squash(desc)[:300]
+
+
+def merge_items(items):
+    """One entry per alert type: NWS often issues the same alert as several pieces by zone."""
+    out = {}
+    for it in items:
+        k = (it["event"], it["level"])
+        if k not in out:
+            out[k] = dict(it, segs=list(it.get("segs", [])), waters=list(it.get("waters", [])), facings=list(it.get("facings", [])))
+            continue
+        o = out[k]
+        o["segs"] = sorted(set(o["segs"]) | set(it.get("segs", [])))
+        o["waters"] = [w for _, w, _ in BI_WATERS if w in set(o["waters"]) | set(it.get("waters", []))]
+        o["facings"] = [f for f in FACINGS if f in set(o["facings"]) | set(it.get("facings", []))]
+        o["ends"] = max(filter(None, [o.get("ends"), it.get("ends")]), default=None)
+        if not o.get("detail"):
+            o["detail"] = it.get("detail")
+    for o in out.values():
+        bits = []
+        if o["facings"]:
+            bits.append(facing_label(o["facings"]))
+        if o["waters"]:
+            bits.append(waters_label(o["waters"]))
+        o["area"] = "; ".join(bits)
+    order = {"warning": 0, "advisory": 1}
+    return sorted(out.values(), key=lambda o: (order[o["level"]], 0 if o["segs"] else 1, o["event"]))
+
+
+def headline_items(noaa):
+    """High surf alerts read from the surf forecast's own zone headlines (no end time)."""
+    items = []
+    for z in (noaa or {}).get("zones", []):
+        for h in z.get("headlines", []):
+            m = re.search(r"HIGH SURF (ADVISORY|WARNING)", h, re.I)
+            if not m:
+                continue
+            segs, facings = shore_segments(h, {z.get("key", "windward")})
+            items.append({"event": "High Surf " + m.group(1).title(), "level": m.group(1).lower(),
+                          "segs": segs, "facings": facings, "waters": [], "ends": None, "detail": None})
+    return items
+
+
+def fetch_alerts(noaa):
+    feed = json.loads(get(ALERTS_API, "application/geo+json"))
+    items = []
+    for f in feed.get("features", []):
+        p = f.get("properties", {})
+        if p.get("status") != "Actual" or p.get("messageType") == "Cancel":
+            continue
+        ugc = set((p.get("geocode") or {}).get("UGC") or [])
+        area = (p.get("areaDesc") or "").lower()
+        event = p.get("event") or ""
+        sides = ({"leeward"} if ugc & BI_LEEWARD else set()) | ({"windward"} if ugc & BI_WINDWARD else set())
+        waters = [k for key, k, _ in BI_WATERS if key in area]
+        segs, facings = [], []
+        if sides and SHORE_EVENT.search(event):
+            text = " ".join((p.get("parameters") or {}).get("NWSheadline") or []) + " " + (p.get("description") or "")
+            segs, facings = shore_segments(text, sides)
+        if not segs and not waters:
+            continue
+        items.append({
+            "event": event, "level": "warning" if "warning" in event.lower() else "advisory",
+            "segs": segs, "facings": facings, "waters": waters,
+            "ends": p.get("ends") or p.get("expires"), "detail": alert_detail(p.get("description")),
+        })
+    # The surf forecast's headline is the last word for high surf: add any it names that the feed lacks.
+    have = {i["event"] for i in items if i["segs"]}
+    items += [h for h in headline_items(noaa) if h["event"] not in have]
+    return merge_items(items)
+
+
 # ---------------------------------------------------------------- retry check-ins
 
 # The twice-daily schedule in .github/workflows/update.yml, as (hour, minute) UTC. Keep the two in sync.
@@ -403,6 +537,15 @@ def main(argv):
             ok.append("tides")
         except Exception as e:  # noqa: BLE001
             log("tides failed: %s" % e)
+    if "--no-alerts" not in argv:
+        now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        try:
+            data["alerts"] = {"source": "NWS alerts feed", "generated": now_iso, "items": fetch_alerts(data.get("noaa"))}
+            ok.append("alerts")
+        except Exception as e:  # noqa: BLE001
+            log("NWS alerts failed (%s); using the surf forecast's headlines" % e)
+            data["alerts"] = {"source": "NWS surf forecast headlines", "generated": now_iso,
+                              "items": merge_items(headline_items(data.get("noaa")))}
     if "--no-outlook" not in argv:
         try:
             data["outlook"] = fetch_outlook()
@@ -419,6 +562,8 @@ def main(argv):
         f.write("\n")
     noaa = data.get("noaa", {})
     log("wrote %s: sources ok=%s, NWS issued %s" % (OUT, ",".join(ok), noaa.get("issued")))
+    for it in data.get("alerts", {}).get("items", []):
+        log("  alert %s [%s] %s segs=%s waters=%s ends=%s" % (it["event"], it["level"], it["area"], it["segs"], it["waters"], it["ends"]))
     for name, st in data.get("tides", {}).get("stations", {}).items():
         log("  tide %-9s %s: %d events, %s .. %s" % (name, st["id"], len(st["events"]), st["events"][0]["t"], st["events"][-1]["t"]))
     for sh in data.get("outlook", {}).get("shores", []):
