@@ -52,14 +52,17 @@ def _transient(e):
     return isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError))
 
 
-def get(url, accept="*/*"):
-    req = urllib.request.Request(url, headers={
+def get(url, accept="*/*", headers=None, meta=None):
+    """Fetch url as text. headers: extra request headers; meta: a dict that receives the response headers."""
+    req = urllib.request.Request(url, headers=dict({
         "User-Agent": NWS_UA,
         "Accept": accept,
-    })
+    }, **(headers or {})))
     for attempt in range(len(RETRY_WAITS) + 1):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
+                if meta is not None:
+                    meta.update({k.lower(): v for k, v in r.headers.items()})
                 return r.read().decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001
             if attempt == len(RETRY_WAITS) or not _transient(e):
@@ -447,8 +450,14 @@ def headline_items(noaa):
     return items
 
 
+PAGE_ORIGIN = "https://bigislandsurf.pages.dev"
+
+
 def fetch_alerts(noaa):
-    feed = json.loads(get(ALERTS_API, "application/geo+json"))
+    # Ask the way the page does from visitors' browsers, and log whether NWS allows that (CORS).
+    meta = {}
+    feed = json.loads(get(ALERTS_API, "application/geo+json", headers={"Origin": PAGE_ORIGIN}, meta=meta))
+    log("  alerts feed: access-control-allow-origin=%r for %s" % (meta.get("access-control-allow-origin"), PAGE_ORIGIN))
     items = []
     for f in feed.get("features", []):
         p = f.get("properties", {})
