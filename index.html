@@ -457,6 +457,114 @@ const unit = deg => [Math.sin(deg * Math.PI / 180), -Math.cos(deg * Math.PI / 18
 // Bearings (clockwise from north, seen from the island's center) of the four Big Island marine zones.
 const WATERS = {leeward: [205, 315], channel: [315, 350], windward: [350, 465], southeast: [465, 565]};
 let HZ = {segs: {}, waters: {}};
+// Live check: each visit asks NWS for current alerts, so new or cancelled ones show without a redeploy.
+// Same rules as scripts/update.py (fetch_alerts); keep the two in step.
+const ALERTS_URL = 'https://api.weather.gov/alerts/active?area=HI';
+const BI_LEEWARD = ['HIZ023', 'HIZ026', 'HIZ051'], BI_WINDWARD = ['HIZ024', 'HIZ025', 'HIZ052', 'HIZ053', 'HIZ054'];
+const BI_WATERS = [['alenuihaha channel', 'channel', 'ʻAlenuihāhā Channel'], ['big island windward waters', 'windward', 'windward waters'],
+                   ['big island leeward waters', 'leeward', 'leeward waters'], ['big island southeast waters', 'southeast', 'southeast waters']];
+const SHORE_EVENT = /surf|tsunami|coastal|rip current/i;
+const FACINGS = ['north', 'east', 'south', 'west'];
+function shoreSegments(text, sides){
+  const t = String(text || '').toLowerCase(), re = /((?:(?:north|east|south|west)-?\s*(?:,|and|\/|&)?\s*)+)[- ]?facing/g;
+  let fac = new Set(), m;
+  while ((m = re.exec(t))) (m[1].match(/north|east|south|west/g) || []).forEach(f => fac.add(f));
+  if (!fac.size) fac = new Set(sides.size === 1 && sides.has('leeward') ? ['west', 'south'] : sides.size === 1 && sides.has('windward') ? ['north', 'east', 'south'] : FACINGS);
+  const segs = new Set();
+  fac.forEach(f => {
+    if (f !== 'south') { segs.add(f); return; }
+    if (sides.has('leeward') || !sides.size) segs.add('southLee');
+    if (sides.has('windward') || !sides.size) segs.add('southSE');
+  });
+  return {segs: [...segs].sort(), facings: FACINGS.filter(f => fac.has(f))};
+}
+function facingLabel(f){
+  if (f.length === 4) return 'All shores';
+  const n = f.map((x, i) => i ? x : x[0].toUpperCase() + x.slice(1));
+  return (n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]) + '-facing shores';
+}
+function watersLabel(keys){
+  const n = BI_WATERS.filter(w => keys.includes(w[1])).map(w => w[2]);
+  return n.length === 1 ? n[0][0].toUpperCase() + n[0].slice(1) : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1];
+}
+function alertDetail(desc){
+  const parts = [];
+  ['WHAT', 'IMPACTS'].forEach(k => {
+    const m = String(desc || '').match(new RegExp('\\*\\s*' + k + '\\.\\.\\.([\\s\\S]*?)(?=\\n\\s*\\*|$)'));
+    if (m) parts.push(m[1].replace(/\s+/g, ' ').trim().replace(/^(Low|Moderate|High|Major|Extreme)\.\s*/, ''));
+  });
+  return parts.join(' ') || String(desc || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+}
+function mergeAlerts(items){
+  const out = new Map();
+  items.forEach(it => {
+    const k = it.event + '|' + it.level, o = out.get(k);
+    if (!o) { out.set(k, Object.assign({}, it, {segs: [...it.segs], waters: [...it.waters], facings: [...it.facings]})); return; }
+    o.segs = [...new Set(o.segs.concat(it.segs))].sort();
+    o.waters = BI_WATERS.map(w => w[1]).filter(w => o.waters.includes(w) || it.waters.includes(w));
+    o.facings = FACINGS.filter(f => o.facings.includes(f) || it.facings.includes(f));
+    if (it.ends && (!o.ends || it.ends > o.ends)) o.ends = it.ends;
+    if (!o.detail) o.detail = it.detail;
+  });
+  const list = [...out.values()];
+  list.forEach(o => { o.area = [o.facings.length ? facingLabel(o.facings) : '', o.waters.length ? watersLabel(o.waters) : ''].filter(Boolean).join('; '); });
+  const rank = {warning: 0, advisory: 1};
+  return list.sort((a, b) => rank[a.level] - rank[b.level] || (a.segs.length ? 0 : 1) - (b.segs.length ? 0 : 1) || a.event.localeCompare(b.event));
+}
+function liveAlertItems(feed, noaa){
+  const items = [];
+  (feed.features || []).forEach(f => {
+    const p = f.properties || {};
+    if (p.status !== 'Actual' || p.messageType === 'Cancel') return;
+    const ugc = (p.geocode && p.geocode.UGC) || [], area = String(p.areaDesc || '').toLowerCase(), event = p.event || '';
+    const sides = new Set();
+    if (ugc.some(u => BI_LEEWARD.includes(u))) sides.add('leeward');
+    if (ugc.some(u => BI_WINDWARD.includes(u))) sides.add('windward');
+    const waters = ugc.some(u => /^PHZ/.test(u)) ? BI_WATERS.filter(w => area.includes(w[0])).map(w => w[1]) : [];
+    let sh = {segs: [], facings: []};
+    if (sides.size && SHORE_EVENT.test(event)) sh = shoreSegments(((p.parameters && p.parameters.NWSheadline) || []).join(' ') + ' ' + (p.description || ''), sides);
+    if (!sh.segs.length && !waters.length) return;
+    items.push({event, level: /warning/i.test(event) ? 'warning' : 'advisory', segs: sh.segs, facings: sh.facings, waters,
+                ends: p.ends || p.expires || null, detail: alertDetail(p.description)});
+  });
+  // Which Big Island shores a high surf alert covers comes from the surf forecast's headlines (the feed's
+  // statewide wording can't say); the live feed decides whether it is still in effect, its end time and details.
+  const heads = [];
+  ((noaa && noaa.zones) || []).forEach(z => (z.headlines || []).forEach(h => {
+    const m = h.match(/HIGH SURF (ADVISORY|WARNING)/i); if (!m) return;
+    const sh = shoreSegments(h, new Set([z.key || 'windward']));
+    const ev = 'High Surf ' + m[1][0] + m[1].slice(1).toLowerCase();
+    const same = items.filter(i => i.event === ev);
+    if (!same.length) return;                           // no longer in the live feed: it has ended
+    heads.push({event: ev, level: m[1].toLowerCase(), segs: sh.segs, facings: sh.facings, waters: [],
+                ends: same.map(i => i.ends).filter(Boolean).sort().pop() || null, detail: (same.find(i => i.detail) || {}).detail || null});
+  }));
+  const named = new Set(heads.map(h => h.event));
+  const kept = [];
+  items.forEach(i => {
+    if (!named.has(i.event)) { kept.push(i); return; }
+    if (i.waters.length) kept.push(Object.assign({}, i, {segs: [], facings: []}));
+  });
+  return mergeAlerts(kept.concat(heads));
+}
+let liveCheckedAt = 0;
+async function checkLiveAlerts(){
+  if (Date.now() - liveCheckedAt < 5 * 60e3) return;
+  liveCheckedAt = Date.now();
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(ALERTS_URL, {signal: ctl.signal, headers: {Accept: 'application/geo+json'}});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const items = liveAlertItems(await r.json(), state.data && state.data.noaa);
+    state.liveAlerts = {source: 'NWS alerts (live)', generated: new Date().toISOString(), items};
+    if (state.data) render();
+  } catch (e) {
+    /* NWS slow or unreachable: keep the alerts from the last update */
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function activeAlerts(a){
   const now = Date.now();
   return ((a && a.items) || []).filter(it => { const e = validDate(it.ends); return !e || e.getTime() > now; });
@@ -750,7 +858,7 @@ function render(){
   state.rows = buildRows(noaa);
   state.slots = buildSlots(noaa);
   if (!state.userPicked || state.slot >= state.slots.length) state.slot = defaultSlot(state.slots);
-  renderAlerts(d.alerts);
+  renderAlerts(state.liveAlerts || d.alerts);
   renderTable();
   renderTimebar();
   renderSlotDependent();
@@ -875,10 +983,11 @@ async function load(){
     const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const next = await r.json();
-    if (state.data && next.updatedAt === state.data.updatedAt) { updateFresh(); return; }
+    if (state.data && next.updatedAt === state.data.updatedAt) { updateFresh(); checkLiveAlerts(); return; }
     state.data = next;
     $('state').hidden = true;
     try { render(); } catch (err) { console.error(err); showState('Part of the forecast couldn\u2019t be drawn.', 'The stored data has an unexpected shape. The next refresh should fix it.'); }
+    checkLiveAlerts();
   } catch (e) {
     if (!state.data) { showState('The forecast couldn\u2019t load.', 'Check your connection and reload the page.'); $('fresh').textContent = 'Offline'; }
   }
@@ -888,7 +997,7 @@ setInterval(load, 10 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
 /* expose pure helpers for testing */
-window.__surf = {parseSwells, rng, buildSlots};
+window.__surf = {parseSwells, rng, buildSlots, liveAlertItems, shoreSegments};
 })();
 </script>
 </body>
