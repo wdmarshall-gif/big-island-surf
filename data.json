@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T03:50:30Z",
+ "updatedAt": "2026-12-08T07:14:33Z",
  "noaa": {
   "header": "FZHW52 PHFO 080103",
   "issued": "303 PM HST Mon Dec 7 2026",
@@ -105,6 +105,9 @@
        }
       ]
      }
+    ],
+    "headlines": [
+     "HIGH SURF ADVISORY FOR EAST FACING SHORES"
     ]
    },
    {
@@ -227,13 +230,16 @@
        }
       ]
      }
+    ],
+    "headlines": [
+     "HIGH SURF WARNING FOR WEST FACING SHORES"
     ]
    }
   ]
  },
  "outlook": {
   "source": "Open-Meteo marine model, swell wave height",
-  "generated": "2026-12-08T03:50:27Z",
+  "generated": "2026-12-08T07:14:31Z",
   "shores": [
    {
     "key": "west",
@@ -459,7 +465,7 @@
  },
  "tides": {
   "source": "NOAA CO-OPS tide predictions, feet above MLLW",
-  "generated": "2026-12-08T03:50:27Z",
+  "generated": "2026-12-08T07:14:31Z",
   "stations": {
    "Kona": {
     "id": "1617846",
@@ -777,5 +783,61 @@
     ]
    }
   }
+ },
+ "alerts": {
+  "source": "NWS alerts feed",
+  "generated": "2026-12-08T07:14:31Z",
+  "items": [
+   {
+    "event": "High Surf Warning",
+    "level": "warning",
+    "segs": [
+     "east",
+     "north",
+     "west"
+    ],
+    "facings": [
+     "north",
+     "east",
+     "west"
+    ],
+    "waters": [],
+    "ends": "2026-12-08T18:00:00-10:00",
+    "detail": "Large breaking waves building to 12 to 16 feet. Moderate. Strong breaking waves and strong currents will make swimming dangerous.",
+    "area": "North, east and west-facing shores"
+   },
+   {
+    "event": "High Surf Advisory",
+    "level": "advisory",
+    "segs": [
+     "east",
+     "north",
+     "west"
+    ],
+    "facings": [
+     "north",
+     "east",
+     "west"
+    ],
+    "waters": [
+     "southeast"
+    ],
+    "ends": "2026-12-08T18:00:00-10:00",
+    "detail": "Large breaking waves building to 10 to 14 feet. Moderate. Strong breaking waves and strong currents will make swimming dangerous.",
+    "area": "North, east and west-facing shores; Southeast waters"
+   },
+   {
+    "event": "Wind Advisory",
+    "level": "advisory",
+    "segs": [],
+    "facings": [],
+    "waters": [
+     "southeast"
+    ],
+    "ends": "2026-12-08T18:00:00-10:00",
+    "detail": "East winds 25 to 35 mph with gusts up to 60 mph. Winds this strong can knock down trees and break off moderate size tree limbs, damage or compromise roofing, blow away tents and awnings and make it difficult to steer, especially for drivers of high profile vehicles.",
+    "area": "Southeast waters"
+   }
+  ]
  }
 }
