@@ -353,11 +353,12 @@ ALERTS_API = "https://api.weather.gov/alerts/active?area=HI"
 # Big Island public zones, by the side of the island the surf forecast puts them on.
 BI_LEEWARD = {"HIZ023", "HIZ026", "HIZ051"}
 BI_WINDWARD = {"HIZ024", "HIZ025", "HIZ052", "HIZ053", "HIZ054"}
-# Big Island marine zones, matched by name in the alert's area list.
-BI_WATERS = [("alenuihaha", "channel", "ʻAlenuihāhā Channel"),
-             ("big island windward", "windward", "windward waters"),
-             ("big island leeward", "leeward", "leeward waters"),
-             ("big island southeast", "southeast", "southeast waters")]
+# Big Island marine zones, matched by their full names in a marine (PHZ) alert's area list.
+# (Land zones have similar names, such as "Big Island Southeast", so the full names matter.)
+BI_WATERS = [("alenuihaha channel", "channel", "ʻAlenuihāhā Channel"),
+             ("big island windward waters", "windward", "windward waters"),
+             ("big island leeward waters", "leeward", "leeward waters"),
+             ("big island southeast waters", "southeast", "southeast waters")]
 SHORE_EVENT = re.compile(r"surf|tsunami|coastal|rip current", re.I)
 FACINGS = ["north", "east", "south", "west"]
 
@@ -401,7 +402,8 @@ def alert_detail(desc):
     for key in ("WHAT", "IMPACTS"):
         m = re.search(r"\*\s*" + key + r"\.\.\.(.*?)(?=\n\s*\*|\Z)", desc or "", re.S)
         if m:
-            parts.append(squash(m.group(1)))
+            # IMPACTS often opens with a one-word level ("Moderate."); the sentence after says it plainly
+            parts.append(re.sub(r"^(Low|Moderate|High|Major|Extreme)\.\s*", "", squash(m.group(1))))
     return " ".join(parts) or squash(desc)[:300]
 
 
@@ -456,7 +458,7 @@ def fetch_alerts(noaa):
         area = (p.get("areaDesc") or "").lower()
         event = p.get("event") or ""
         sides = ({"leeward"} if ugc & BI_LEEWARD else set()) | ({"windward"} if ugc & BI_WINDWARD else set())
-        waters = [k for key, k, _ in BI_WATERS if key in area]
+        waters = [k for key, k, _ in BI_WATERS if key in area] if any(u.startswith("PHZ") for u in ugc) else []
         segs, facings = [], []
         if sides and SHORE_EVENT.search(event):
             text = " ".join((p.get("parameters") or {}).get("NWSheadline") or []) + " " + (p.get("description") or "")
@@ -468,10 +470,23 @@ def fetch_alerts(noaa):
             "segs": segs, "facings": facings, "waters": waters,
             "ends": p.get("ends") or p.get("expires"), "detail": alert_detail(p.get("description")),
         })
-    # The surf forecast's headline is the last word for high surf: add any it names that the feed lacks.
-    have = {i["event"] for i in items if i["segs"]}
-    items += [h for h in headline_items(noaa) if h["event"] not in have]
-    return merge_items(items)
+    # High surf alerts usually cover several islands in one statement, so their wording can't say which
+    # Big Island shores are affected. The surf forecast's Big Island headlines can: they decide the shores,
+    # and the feed adds the end time and details. A feed alert the headlines don't mention is kept as is.
+    heads = headline_items(noaa)
+    named = {h["event"] for h in heads}
+    for h in heads:
+        same = [i for i in items if i["event"] == h["event"]]
+        h["ends"] = max(filter(None, [i["ends"] for i in same]), default=None)
+        h["detail"] = next((i["detail"] for i in same if i["detail"]), None)
+    kept = []
+    for i in items:
+        if i["event"] in named:
+            if not i["waters"]:
+                continue
+            i = dict(i, segs=[], facings=[])     # keep only its marine part
+        kept.append(i)
+    return merge_items(kept + heads)
 
 
 # ---------------------------------------------------------------- retry check-ins
