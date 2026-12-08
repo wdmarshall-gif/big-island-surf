@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T07:54:23Z",
+ "updatedAt": "2026-12-08T07:56:59Z",
  "noaa": {
   "header": "FZHW52 PHFO 080103",
   "issued": "303 PM HST Mon Dec 7 2026",
@@ -239,7 +239,7 @@
  },
  "outlook": {
   "source": "Open-Meteo marine model, swell wave height",
-  "generated": "2026-12-08T07:54:21Z",
+  "generated": "2026-12-08T07:56:55Z",
   "shores": [
    {
     "key": "west",
@@ -465,7 +465,7 @@
  },
  "tides": {
   "source": "NOAA CO-OPS tide predictions, feet above MLLW",
-  "generated": "2026-12-08T07:54:21Z",
+  "generated": "2026-12-08T07:56:55Z",
   "stations": {
    "Kona": {
     "id": "1617846",
@@ -786,7 +786,7 @@
  },
  "alerts": {
   "source": "NWS alerts feed",
-  "generated": "2026-12-08T07:54:21Z",
+  "generated": "2026-12-08T07:56:55Z",
   "items": [
    {
     "event": "High Surf Warning",
