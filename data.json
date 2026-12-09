@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-09T01:00:08Z",
+ "updatedAt": "2026-12-09T07:08:44Z",
  "noaa": {
-  "header": "FZHW52 PHFO 081823",
-  "issued": "823 AM HST Tue Dec 8 2026",
-  "issuedISO": "2026-12-08T08:23:00-10:00",
+  "header": "FZHW52 PHFO 090147",
+  "issued": "347 PM HST Tue Dec 8 2026",
+  "issuedISO": "2026-12-08T15:47:00-10:00",
   "discussion": "Surf along north facing shores will continue to see extra-large surf through tonight from the giant northwest swell that has peaked early this morning. Surf will decline slightly through the day but still remain well into High Surf Warning level criteria. The High Surf Warning for exposed north and west facing shores is in effect through tonight and may need to be extended. Surf should drop to advisory levels on Wednesday and steadily decline through the rest of the week. A High Surf Advisory remains in effect for very rough and choppy surf along east-facing shores of all islands, likely holding through midweek as wind speeds remain strong. East shore surf will likely hover near or just below advisory level through the forecast period. Northeastern exposures can expect wrap from the extra- large northwest swell. Surf along south-facing shores will also see some trade wind swell wrap the next few days.",
   "zones": [
    {
@@ -11,10 +11,10 @@
     "name": "Big Island Windward and Southeast",
     "periods": [
      {
-      "label": "Today",
+      "label": "Tonight",
       "cols": [
-       "AM",
-       "PM"
+       "PM",
+       "AM"
       ]
      },
      {
@@ -39,7 +39,7 @@
       "facing": "East",
       "values": [
        "10-14",
-       "10-14",
+       "8-12",
        "8-12",
        "8-12"
       ]
@@ -56,15 +56,6 @@
     ],
     "days": [
      {
-      "label": "Rest Of Today",
-      "weather": "Partly sunny. Numerous showers.",
-      "tempLabel": "High",
-      "temp": "In the upper 70s.",
-      "winds": "Northeast winds 10 to 15 mph.",
-      "sunrise": "6:42 AM",
-      "sunset": "5:41 PM"
-     },
-     {
       "label": "Tonight",
       "weather": "Mostly cloudy. Occasional showers.",
       "tempLabel": "Low",
@@ -75,7 +66,7 @@
      },
      {
       "label": "Wednesday",
-      "weather": "Mostly cloudy. Numerous showers.",
+      "weather": "Partly sunny. Numerous showers.",
       "tempLabel": "High",
       "temp": "In the upper 70s.",
       "winds": "Northeast winds around 15 mph.",
@@ -87,16 +78,6 @@
      {
       "station": "Hilo Bay",
       "events": [
-       {
-        "type": "Low",
-        "ft": 0.8,
-        "t": "2026-12-08T09:47:00-10:00"
-       },
-       {
-        "type": "High",
-        "ft": 1.3,
-        "t": "2026-12-08T14:03:00-10:00"
-       },
        {
         "type": "Low",
         "ft": -0.3,
@@ -129,10 +110,10 @@
     "name": "Big Island Leeward",
     "periods": [
      {
-      "label": "Today",
+      "label": "Tonight",
       "cols": [
-       "AM",
-       "PM"
+       "PM",
+       "AM"
       ]
      },
      {
@@ -147,10 +128,10 @@
      {
       "facing": "West",
       "values": [
-       "9-12",
        "8-12",
-       "7-10",
-       "6-8"
+       "8-12",
+       "8-12",
+       "8-12"
       ]
      },
      {
@@ -165,26 +146,17 @@
     ],
     "days": [
      {
-      "label": "Rest Of Today",
-      "weather": "Mostly sunny. Isolated showers.",
-      "tempLabel": "High",
-      "temp": "In the lower 80s.",
-      "winds": "South winds around 5 mph, becoming west in the afternoon.",
-      "sunrise": "6:46 AM",
-      "sunset": "5:45 PM"
-     },
-     {
       "label": "Tonight",
       "weather": "Partly cloudy. Isolated showers.",
       "tempLabel": "Low",
       "temp": "In the mid 60s.",
-      "winds": "East winds around 5 mph in the evening, becoming light and variable.",
+      "winds": "Northwest winds around 5 mph, becoming east in the evening, then becoming light and variable after midnight.",
       "sunrise": null,
       "sunset": null
      },
      {
       "label": "Wednesday",
-      "weather": "Mostly sunny. Isolated showers.",
+      "weather": "Sunny.",
       "tempLabel": "High",
       "temp": "In the lower 80s.",
       "winds": "Light and variable winds.",
@@ -196,16 +168,6 @@
      {
       "station": "Kona",
       "events": [
-       {
-        "type": "Low",
-        "ft": 0.5,
-        "t": "2026-12-08T10:24:00-10:00"
-       },
-       {
-        "type": "High",
-        "ft": 1.0,
-        "t": "2026-12-08T14:41:00-10:00"
-       },
        {
         "type": "Low",
         "ft": -0.2,
@@ -231,11 +193,6 @@
      {
       "station": "Kawaihae",
       "events": [
-       {
-        "type": "Low",
-        "ft": 0.3,
-        "t": "2026-12-08T11:12:00-10:00"
-       },
        {
         "type": "High",
         "ft": 0.7,
@@ -272,7 +229,7 @@
  },
  "outlook": {
   "source": "Open-Meteo marine model, swell wave height",
-  "generated": "2026-12-09T01:00:05Z",
+  "generated": "2026-12-09T07:08:41Z",
   "shores": [
    {
     "key": "west",
@@ -498,7 +455,7 @@
  },
  "tides": {
   "source": "NOAA CO-OPS tide predictions, feet above MLLW",
-  "generated": "2026-12-09T01:00:02Z",
+  "generated": "2026-12-09T07:08:41Z",
   "stations": {
    "Kona": {
     "id": "1617846",
@@ -819,7 +776,7 @@
  },
  "alerts": {
   "source": "NWS alerts feed",
-  "generated": "2026-12-09T01:00:02Z",
+  "generated": "2026-12-09T07:08:41Z",
   "items": [
    {
     "event": "High Surf Warning",
@@ -831,8 +788,8 @@
      "west"
     ],
     "waters": [],
-    "ends": "2026-12-09T06:00:00-10:00",
-    "detail": "Surf 30 to 40 feet along north facing shores of Niihau, Kauai, and Oahu, diminishing to 20 to 30 feet tonight. Surf 25 to 35 feet along north facing shores of Molokai and Maui, diminishing to 20 to 30 feet tonight. Surf 20 to 30 feet along west facing shores of Niihau, Kauai, Oahu, and Molokai, diminishing to 15 to 20 feet tonight. Surf 10 to 15 feet along west facing shores of Big Island, diminishing to 8 to 12 feet tonight. Expect very strong breaking waves and powerful currents. Waves breaking in channel entrances may make navigating the channels dangerous.",
+    "ends": "2026-12-09T18:00:00-10:00",
+    "detail": "Surf 25 to 35 feet along north facing shores of Niihau, Kauai, Oahu, Molokai and Maui diminishing to 20 to 30 feet tonight. Surf 22 to 26 feet along west facing shores of Niihau, Kauai, Oahu, and Molokai, diminishing to 18 to 24 feet tonight. Surf 8 to 12 feet along west facing shores of Big Island. Very High...Expect ocean water surging and sweeping across beaches, coastal benches, and lava flows creating the potential for impacts to coastal properties and infrastructure, including roadways. Powerful longshore and rip currents will be present at most beaches. Large breaking waves and strong currents may impact harbor entrances and channels causing challenging boat handling.",
     "area": "West-facing shores"
    },
    {
@@ -845,8 +802,8 @@
      "east"
     ],
     "waters": [],
-    "ends": "2026-12-09T06:00:00-10:00",
-    "detail": "Surf 10 to 14 feet in the morning, diminishing to 8 to 12 feet in the afternoon. Strong breaking waves and strong currents will make swimming dangerous.",
+    "ends": "2026-12-09T18:00:00-10:00",
+    "detail": "Surf 10 to 14 feet diminishing to 8 to 12 feet through Wednesday. Strong breaking waves and strong currents will make swimming dangerous.",
     "area": "East-facing shores"
    }
   ]
