@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-16T13:46:22Z",
+ "updatedAt": "2026-12-16T22:24:10Z",
  "noaa": {
-  "header": "FZHW52 PHFO 161318",
-  "issued": "318 AM HST Wed Dec 16 2026",
-  "issuedISO": "2026-12-16T03:18:00-10:00",
-  "discussion": "An extra large, long-period, northwest to north-northwest swell (325-335) will push surf well into warning levels this morning as it quickly reaches a peak today. A High Surf Warning remains in effect through tonight, by which point the swell will be declining. Surf will likely subside to advisory level by Thursday. However, another large, long-period, northwest swell will begin to fill in Thursday night and push surf back up for Friday. This swell could generate a second round of warning level surf along exposed north and west facing shores, but will likely be smaller than the current swell. East-facing shores will continue to see rough and choppy surf over the next several days, driven by fresh to locally strong trade winds. However, surf heights should remain below advisory levels. East shore surf will diminish somewhat as trade winds weaken on Friday. Surf along south facing shores should remain tiny to small through the forecast period.",
+  "header": "FZHW52 PHFO 161808",
+  "issued": "808 AM HST Wed Dec 16 2026",
+  "issuedISO": "2026-12-16T08:08:00-10:00",
+  "discussion": "An extra large, long-period, northwest to north-northwest swell (325-335) will push surf well into warning levels today as it quickly reaches its peak. A High Surf Warning remains in effect through tonight, by which point the swell will be declining. Surf will likely subside to advisory level by Thursday. However, another large, long- period, northwest swell will begin to fill in Thursday night and push surf back up for Friday. This swell could generate a second round of warning level surf along exposed north and west facing shores, but will likely be smaller than the current swell. East-facing shores will continue to see rough and choppy surf over the next several days, driven by fresh to locally strong trade winds. However, surf heights should remain below advisory levels. East shore surf will diminish somewhat as trade winds weaken on Friday. Surf along south facing shores should remain tiny to small through the forecast period.",
   "zones": [
    {
     "key": "windward",
@@ -57,7 +57,7 @@
     "days": [
      {
       "label": "Today",
-      "weather": "Mostly sunny. Scattered showers.",
+      "weather": "Mostly cloudy. Numerous showers.",
       "tempLabel": "High",
       "temp": "Around 80.",
       "winds": "Northwest winds around 5 mph, becoming northeast in the afternoon.",
@@ -66,19 +66,19 @@
      },
      {
       "label": "Tonight",
-      "weather": "Partly cloudy until 12 AM, then mostly cloudy. Isolated showers.",
+      "weather": "Mostly cloudy. Numerous showers.",
       "tempLabel": "Low",
       "temp": "In the upper 60s.",
-      "winds": "East winds around 10 mph, becoming northwest after midnight.",
+      "winds": "Northwest winds 5 to 10 mph.",
       "sunrise": null,
       "sunset": null
      },
      {
       "label": "Thursday",
-      "weather": "Mostly sunny. Isolated showers.",
+      "weather": "Mostly cloudy. Numerous showers.",
       "tempLabel": "High",
       "temp": "Around 80.",
-      "winds": "South winds around 10 mph, becoming east in the afternoon.",
+      "winds": "West winds around 10 mph, becoming east in the afternoon.",
       "sunrise": "6:48 AM",
       "sunset": "5:44 PM"
      }
@@ -164,10 +164,10 @@
     "days": [
      {
       "label": "Today",
-      "weather": "Sunny.",
+      "weather": "Mostly sunny. Isolated showers.",
       "tempLabel": "High",
       "temp": "In the lower 80s.",
-      "winds": "East winds around 5 mph, becoming west in the afternoon.",
+      "winds": "East winds around 5 mph, becoming southwest in the afternoon.",
       "sunrise": "6:51 AM",
       "sunset": "5:48 PM"
      },
@@ -182,10 +182,10 @@
      },
      {
       "label": "Thursday",
-      "weather": "Sunny.",
+      "weather": "Sunny. Isolated showers.",
       "tempLabel": "High",
       "temp": "In the lower 80s.",
-      "winds": "Light and variable winds, becoming west around 5 mph in the afternoon.",
+      "winds": "Northeast winds around 5 mph in the morning, becoming light and variable.",
       "sunrise": "6:52 AM",
       "sunset": "5:48 PM"
      }
@@ -268,7 +268,7 @@
  },
  "outlook": {
   "source": "Open-Meteo marine model, swell wave height",
-  "generated": "2026-12-16T13:46:20Z",
+  "generated": "2026-12-16T22:24:07Z",
   "shores": [
    {
     "key": "west",
@@ -494,7 +494,7 @@
  },
  "tides": {
   "source": "NOAA CO-OPS tide predictions, feet above MLLW",
-  "generated": "2026-12-16T13:46:15Z",
+  "generated": "2026-12-16T22:24:07Z",
   "stations": {
    "Kona": {
     "id": "1617846",
@@ -795,7 +795,7 @@
  },
  "alerts": {
   "source": "NWS alerts feed",
-  "generated": "2026-12-16T13:46:15Z",
+  "generated": "2026-12-16T22:24:07Z",
   "items": []
  }
 }
