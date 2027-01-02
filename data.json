@@ -1,20 +1,20 @@
 {
- "updatedAt": "2027-01-01T21:29:28Z",
+ "updatedAt": "2027-01-02T09:38:17Z",
  "noaa": {
-  "header": "FZHW52 PHFO 011823",
-  "issued": "823 AM HST Fri Jan 1 2027",
-  "issuedISO": "2027-01-01T08:23:00-10:00",
-  "discussion": "A moderate size, medium-period northwest swell will gradually decline through the day with what is left of the small size swell turning more north tomorrow. The next moderate size, long-period northwest swell will arrive Sunday and drive surf back up to near advisory heights. This swell will hold into Monday then slightly fall off Tuesday. Long-period forerunners from a much larger northwest swell will arrive Tuesday, with this swell peaking Wednesday into Thursday at warning levels. Fresh to strong trades over and upstream of the state combined with wrap from the current northwest swell, will maintain rough, elevated east-facing shore surf through today. Trades will gradually ease through the weekend and this will result in lowering the east chop. Surf along east-facing shores will diminish further early next week as winds become light. Surf along south-facing shores will remain very small through the weekend, despite a slight bump expected tonight into Saturday as a small background-level swell fills in. A slightly larger south- southwest swell is possible early next week which may produce small south-facing shore surf.",
+  "header": "FZHW52 PHFO 020108",
+  "issued": "308 PM HST Fri Jan 1 2027",
+  "issuedISO": "2027-01-01T15:08:00-10:00",
+  "discussion": "A moderate, medium-period north-northwest swell will gradaully fade through the weekend and overlapp with a small, medium-period north swell. The next moderate, long-period northwest swell will arrive Sunday and drive surf back up to near advisory heights. This swell will hold into Monday then gradually fade. Long-period forerunners from a much larger northwest swell will arrive Tuesday, with this swell likely peaking Wednesday into Thursday at warning levels. Surf along east-facing shores remains elevated and choppy this afternoon due to the fresh to locally windy trades and some wrap from the fading north-northwest swell. Then surf heights will gradually diminish and the choppy conditions improve over the weekend and into early next week as the trades ease and light winds persist. Surf along south-facing shores will remain very small through the weekend, despite a slight bump expected tonight into Saturday as a small background-level swell fills in. A slightly larger south- southwest swell is possible early next week which may produce small surf along south-facing shores.",
   "zones": [
    {
     "key": "windward",
     "name": "Big Island Windward and Southeast",
     "periods": [
      {
-      "label": "Today",
+      "label": "Tonight",
       "cols": [
-       "AM",
-       "PM"
+       "PM",
+       "AM"
       ]
      },
      {
@@ -29,8 +29,8 @@
      {
       "facing": "North",
       "values": [
-       "10-14",
        "8-12",
+       "6-8",
        "6-8",
        "5-7"
       ]
@@ -38,7 +38,7 @@
      {
       "facing": "East",
       "values": [
-       "5-7",
+       "4-6",
        "4-6",
        "4-6",
        "4-6"
@@ -48,7 +48,7 @@
       "facing": "South",
       "values": [
        "0-2",
-       "0-2",
+       "1-3",
        "1-3",
        "1-3"
       ]
@@ -56,26 +56,17 @@
     ],
     "days": [
      {
-      "label": "Rest Of Today",
-      "weather": "Mostly sunny. Scattered showers.",
-      "tempLabel": "High",
-      "temp": "In the upper 70s.",
-      "winds": "East winds 5 to 10 mph.",
-      "sunrise": "6:54 AM",
-      "sunset": "5:52 PM"
-     },
-     {
       "label": "Tonight",
-      "weather": "Partly cloudy. Isolated showers.",
+      "weather": "Mostly cloudy. Scattered showers.",
       "tempLabel": "Low",
       "temp": "In the mid 60s.",
-      "winds": "Northeast winds around 5 mph.",
+      "winds": "Northeast winds 5 to 10 mph, becoming north after midnight.",
       "sunrise": null,
       "sunset": null
      },
      {
       "label": "Saturday",
-      "weather": "Mostly sunny. Isolated showers.",
+      "weather": "Mostly sunny. Scattered showers.",
       "tempLabel": "High",
       "temp": "In the upper 70s.",
       "winds": "North winds around 5 mph, becoming northeast in the afternoon.",
@@ -87,11 +78,6 @@
      {
       "station": "Hilo Bay",
       "events": [
-       {
-        "type": "High",
-        "ft": 1.4,
-        "t": "2027-01-01T09:19:00-10:00"
-       },
        {
         "type": "Low",
         "ft": 0.1,
@@ -127,10 +113,10 @@
     "name": "Big Island Leeward",
     "periods": [
      {
-      "label": "Today",
+      "label": "Tonight",
       "cols": [
-       "AM",
-       "PM"
+       "PM",
+       "AM"
       ]
      },
      {
@@ -155,7 +141,7 @@
       "facing": "South",
       "values": [
        "0-2",
-       "0-2",
+       "1-3",
        "1-3",
        "1-3"
       ]
@@ -163,26 +149,17 @@
     ],
     "days": [
      {
-      "label": "Rest Of Today",
-      "weather": "Sunny. Isolated showers.",
-      "tempLabel": "High",
-      "temp": "Around 80.",
-      "winds": "Light and variable winds, becoming west around 5 mph in the afternoon.",
-      "sunrise": "6:58 AM",
-      "sunset": "5:56 PM"
-     },
-     {
       "label": "Tonight",
-      "weather": "Mostly clear.",
+      "weather": "Mostly cloudy until 12 AM, then mostly clear. Isolated showers.",
       "tempLabel": "Low",
       "temp": "In the lower 60s.",
-      "winds": "Light and variable winds.",
+      "winds": "West winds around 5 mph early in the afternoon, becoming light and variable.",
       "sunrise": null,
       "sunset": null
      },
      {
       "label": "Saturday",
-      "weather": "Sunny.",
+      "weather": "Sunny until 12 PM, then partly sunny. Isolated showers.",
       "tempLabel": "High",
       "temp": "Around 80.",
       "winds": "Light and variable winds, becoming west around 5 mph in the afternoon.",
@@ -194,11 +171,6 @@
      {
       "station": "Kona",
       "events": [
-       {
-        "type": "High",
-        "ft": 1.1,
-        "t": "2027-01-01T09:57:00-10:00"
-       },
        {
         "type": "Low",
         "ft": 0.0,
@@ -229,11 +201,6 @@
      {
       "station": "Kawaihae",
       "events": [
-       {
-        "type": "High",
-        "ft": 0.9,
-        "t": "2027-01-01T10:38:00-10:00"
-       },
        {
         "type": "Low",
         "ft": 0.0,
@@ -268,7 +235,7 @@
  },
  "outlook": {
   "source": "Open-Meteo marine model, swell wave height",
-  "generated": "2027-01-01T21:29:25Z",
+  "generated": "2027-01-02T09:38:15Z",
   "shores": [
    {
     "key": "west",
@@ -280,37 +247,37 @@
      {
       "date": "2027-01-01",
       "lo": 2.4,
-      "hi": 2.9
+      "hi": 2.7
      },
      {
       "date": "2027-01-02",
-      "lo": 2.1,
+      "lo": 2.2,
       "hi": 2.6
      },
      {
       "date": "2027-01-03",
-      "lo": 2.0,
+      "lo": 1.9,
       "hi": 2.1
      },
      {
       "date": "2027-01-04",
-      "lo": 2.4,
+      "lo": 2.3,
       "hi": 2.4
      },
      {
       "date": "2027-01-05",
-      "lo": 2.0,
-      "hi": 2.1
+      "lo": 2.1,
+      "hi": 2.2
      },
      {
       "date": "2027-01-06",
-      "lo": 1.6,
-      "hi": 3.7
+      "lo": 2.2,
+      "hi": 3.9
      },
      {
       "date": "2027-01-07",
-      "lo": 5.6,
-      "hi": 6.0
+      "lo": 5.4,
+      "hi": 5.6
      }
     ]
    },
@@ -324,37 +291,37 @@
      {
       "date": "2027-01-01",
       "lo": 3.7,
-      "hi": 4.3
+      "hi": 4.2
      },
      {
       "date": "2027-01-02",
       "lo": 3.9,
-      "hi": 4.2
+      "hi": 4.0
      },
      {
       "date": "2027-01-03",
       "lo": 3.4,
-      "hi": 3.5
+      "hi": 3.7
      },
      {
       "date": "2027-01-04",
       "lo": 3.1,
-      "hi": 3.3
+      "hi": 3.2
      },
      {
       "date": "2027-01-05",
-      "lo": 2.7,
-      "hi": 3.0
+      "lo": 2.6,
+      "hi": 2.9
      },
      {
       "date": "2027-01-06",
-      "lo": 2.3,
-      "hi": 4.5
+      "lo": 2.6,
+      "hi": 4.7
      },
      {
       "date": "2027-01-07",
-      "lo": 6.8,
-      "hi": 7.5
+      "lo": 6.6,
+      "hi": 7.0
      }
     ]
    },
@@ -367,13 +334,13 @@
     "days": [
      {
       "date": "2027-01-01",
-      "lo": 3.1,
-      "hi": 4.5
+      "lo": 3.6,
+      "hi": 4.4
      },
      {
       "date": "2027-01-02",
-      "lo": 3.7,
-      "hi": 4.5
+      "lo": 3.8,
+      "hi": 5.3
      },
      {
       "date": "2027-01-03",
@@ -383,22 +350,22 @@
      {
       "date": "2027-01-04",
       "lo": 4.8,
-      "hi": 5.4
+      "hi": 5.2
      },
      {
       "date": "2027-01-05",
-      "lo": 4.1,
-      "hi": 4.5
+      "lo": 3.9,
+      "hi": 4.4
      },
      {
       "date": "2027-01-06",
-      "lo": 2.8,
-      "hi": 3.7
+      "lo": 2.9,
+      "hi": 3.5
      },
      {
       "date": "2027-01-07",
-      "lo": 2.8,
-      "hi": 3.2
+      "lo": 3.0,
+      "hi": 3.3
      }
     ]
    },
@@ -412,37 +379,37 @@
      {
       "date": "2027-01-01",
       "lo": 6.0,
-      "hi": 6.9
+      "hi": 7.2
      },
      {
       "date": "2027-01-02",
       "lo": 4.5,
-      "hi": 4.6
+      "hi": 4.7
      },
      {
       "date": "2027-01-03",
-      "lo": 3.7,
-      "hi": 4.5
+      "lo": 3.6,
+      "hi": 4.2
      },
      {
       "date": "2027-01-04",
       "lo": 4.5,
-      "hi": 5.4
+      "hi": 5.2
      },
      {
       "date": "2027-01-05",
       "lo": 3.4,
-      "hi": 3.9
+      "hi": 3.8
      },
      {
       "date": "2027-01-06",
-      "lo": 3.9,
-      "hi": 5.2
+      "lo": 4.1,
+      "hi": 4.8
      },
      {
       "date": "2027-01-07",
-      "lo": 8.1,
-      "hi": 9.2
+      "lo": 7.5,
+      "hi": 8.6
      }
     ]
    },
@@ -455,38 +422,38 @@
     "days": [
      {
       "date": "2027-01-01",
-      "lo": 6.7,
-      "hi": 7.7
+      "lo": 6.5,
+      "hi": 7.9
      },
      {
       "date": "2027-01-02",
-      "lo": 6.0,
+      "lo": 6.2,
       "hi": 6.8
      },
      {
       "date": "2027-01-03",
-      "lo": 4.0,
-      "hi": 5.8
+      "lo": 3.9,
+      "hi": 5.6
      },
      {
       "date": "2027-01-04",
-      "lo": 5.3,
-      "hi": 5.9
+      "lo": 5.1,
+      "hi": 5.8
      },
      {
       "date": "2027-01-05",
-      "lo": 4.0,
-      "hi": 4.5
+      "lo": 3.9,
+      "hi": 4.4
      },
      {
       "date": "2027-01-06",
-      "lo": 4.3,
-      "hi": 5.2
+      "lo": 4.2,
+      "hi": 5.1
      },
      {
       "date": "2027-01-07",
-      "lo": 9.3,
-      "hi": 10.5
+      "lo": 8.9,
+      "hi": 9.8
      }
     ]
    }
@@ -494,7 +461,7 @@
  },
  "tides": {
   "source": "NOAA CO-OPS tide predictions, feet above MLLW",
-  "generated": "2027-01-01T21:29:25Z",
+  "generated": "2027-01-02T09:38:15Z",
   "stations": {
    "Kona": {
     "id": "1617846",
@@ -800,7 +767,7 @@
  },
  "alerts": {
   "source": "NWS alerts feed",
-  "generated": "2027-01-01T21:29:25Z",
+  "generated": "2027-01-02T09:38:15Z",
   "items": []
  }
 }
